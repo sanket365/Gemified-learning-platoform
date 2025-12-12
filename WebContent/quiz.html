@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Quest</title>
+  <style>
+    /* Background animation */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Trebuchet MS", sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      text-align: center;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #00e676;
+      text-shadow: 0 0 15px #00e676, 0 0 30px #00e676;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { text-shadow: 0 0 10px #00e676, 0 0 20px #00e676; }
+      50% { text-shadow: 0 0 25px #69f0ae, 0 0 40px #69f0ae; }
+    }
+
+    #quiz-container {
+      background: rgba(0,0,0,0.6);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      width: 80%;
+      max-width: 500px;
+    }
+
+    #quiz-question {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #1e88e5;
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #1565c0;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .feedback {
+      margin-top: 1rem;
+      font-size: 1.4rem;
+      font-weight: bold;
+      min-height: 30px;
+    }
+    .correct {
+      color: #00e676;
+      text-shadow: 0 0 10px #00e676, 0 0 20px #00e676;
+    }
+    .wrong {
+      color: #ff1744;
+      text-shadow: 0 0 10px #ff1744, 0 0 20px #ff1744;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    a {
+      margin-top: 2rem;
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #00e676;
+      color: #000;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #69f0ae;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>❓ Quiz Quest</h1>
+
+  <div id="quiz-container">
+    <div id="quiz-question"></div>
+    <div id="quiz-options"></div>
+    <div class="feedback" id="quiz-feedback"></div>
+  </div>
+
+  <a href="index.html">⬅ Back to Dashboard</a>
+
+  <script>
+    const quizQs = [
+      { q: "🌅 Sun rises in?", o: ["East", "West"], a: "East" },
+      { q: "🌍 Largest planet?", o: ["Jupiter", "Earth", "Mars"], a: "Jupiter" },
+      { q: "🐬 Mammal?", o: ["Shark", "Dolphin"], a: "Dolphin" }
+    ];
+    let idx = 0;
+
+    function loadQuiz() {
+      let curQuiz = quizQs[idx];
+      document.getElementById("quiz-question").textContent = curQuiz.q;
+      let optDiv = document.getElementById("quiz-options");
+      optDiv.innerHTML = "";
+      curQuiz.o.forEach(o => {
+        let b = document.createElement("button");
+        b.textContent = o;
+        b.onclick = () => {
+          let fb = document.getElementById("quiz-feedback");
+          if(o === curQuiz.a){
+            fb.textContent = "✅ Correct!";
+            fb.className = "feedback correct";
+            setTimeout(()=>{ 
+              idx = (idx+1)%quizQs.length; 
+              loadQuiz(); 
+            }, 1200);
+          } else {
+            fb.textContent = "❌ Wrong!";
+            fb.className = "feedback wrong";
+          }
+        };
+        optDiv.appendChild(b);
+      });
+    }
+    loadQuiz();
+  </script>
+</body>
+</html>

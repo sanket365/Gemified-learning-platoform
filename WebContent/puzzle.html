@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Puzzle Time</title>
+  <style>
+    body{background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;font-family:Arial;}
+    input,button{padding:.5rem 1rem;margin-top:.5rem;font-size:1rem;}
+    .feedback{margin-top:1rem;font-size:1.2rem;}
+    a{color:#0f0;margin-top:2rem;}
+  </style>
+</head>
+<body>
+  <h1>🧩 Puzzle Time</h1>
+  <p>Enter 1234</p>
+  <input type="text" id="puzzle-input">
+  <button onclick="checkPuzzle()">Check</button>
+  <div class="feedback" id="puzzle-feedback"></div>
+  <a href="index.html">⬅ Back to Dashboard</a>
+
+  <script>
+    function checkPuzzle(){
+      let ans=document.getElementById("puzzle-input").value;
+      let fb=document.getElementById("puzzle-feedback");
+      fb.textContent=(ans==="1234")?"✅ Correct!":"❌ Wrong!";
+    }
+  </script>
+</body>
+</html>

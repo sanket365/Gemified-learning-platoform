@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Science Lab Quiz</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      background-size: 400% 400%;
+      animation: bgMove 12s infinite alternate;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    @keyframes bgMove { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+    .game-box {
+      background: #fff;
+      padding: 32px;
+      width: 92%;
+      max-width: 920px;
+      border-radius: 22px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      animation: fadeIn 400ms ease-in-out;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+    h2 { font-size: 2.6rem; color: #1565c0; margin: 6px 0 18px; }
+    p#question { font-size: 1.4rem; color:#333; margin: 12px 0 18px; min-height: 56px; }
+    input#ans {
+      padding: 14px;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      border: 2px solid #1565c0;
+      width: 320px;
+      text-align: center;
+      outline: none;
+    }
+    input#ans:focus { border-color: #43a047; box-shadow: 0 0 8px #43a04722; }
+    button#submitBtn {
+      margin-left: 12px;
+      background: #1565c0;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    button#submitBtn:hover { background:#0d47a1; }
+    #res { margin-top: 22px; font-size: 1.2rem; min-height: 48px; font-weight: bold; }
+    .correct { color: #2e7d32; animation: glow 1s infinite alternate; }
+    .wrong { color: #d32f2f; animation: shake 0.5s; }
+    @keyframes glow { from { text-shadow: 0 0 6px #43a047 } to { text-shadow: 0 0 16px #66bb6a } }
+    @keyframes shake {
+      0%,100% { transform: translateX(0) }
+      25% { transform: translateX(-8px) }
+      50% { transform: translateX(8px) }
+      75% { transform: translateX(-6px) }
+    }
+    #level { margin-top: 12px; font-size: 1.0rem; color:#555; }
+    a.back { display:inline-block; margin-top:18px; text-decoration:none; color:#1565c0; background:#e3f2fd; padding:10px 14px; border-radius:8px; }
+    a.back:hover { background:#bbdefb; }
+  </style>
+</head>
+<body>
+  <div class="game-box" role="main">
+    <h2>🔬 Science Lab Quiz</h2>
+
+    <p id="question">Loading question...</p>
+
+    <div>
+      <input id="ans" type="text" placeholder="Type your answer here" autocomplete="off" />
+      <button id="submitBtn" type="button">Submit</button>
+    </div>
+
+    <p id="res" aria-live="polite"></p>
+    <p id="level">Level: 1 / 50</p>
+    <a class="back" href="index.html">⬅ Back to Dashboard</a>
+  </div>
+
+  <script>
+    // Wait for DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      // QUESTIONS: answers are arrays for flexible matching (common synonyms allowed)
+      const questions = [
+        { q: "What planet is known as the Red Planet?", a: ["mars"] },
+        { q: "What gas do humans need to breathe to survive?", a: ["oxygen","o2"] },
+        { q: "What is H2O commonly known as?", a: ["water","h2o"] },
+        { q: "Which organ pumps blood through the body?", a: ["heart"] },
+        { q: "The Earth revolves around which star?", a: ["sun"] },
+        { q: "How many legs does an insect have?", a: ["6","six"] },
+        { q: "What force pulls objects toward Earth?", a: ["gravity"] },
+        { q: "What part of the plant makes food?", a: ["leaf","leaves","chlorophyll","leafs"] },
+        { q: "Which planet is the largest in the solar system?", a: ["jupiter"] },
+        { q: "What is the closest planet to the Sun?", a: ["mercury"] }
+      ];
+
+      // Fill up to 50 placeholder questions if needed
+      while (questions.length < 50) {
+        const num = questions.length + 1;
+        questions.push({
+          q: `Sample Science Question #${num}. Type 'ok' to pass.`,
+          a: ["ok"]
+        });
+      }
+
+      // helpers
+      const numWords = {
+        "zero":"0","one":"1","two":"2","three":"3","four":"4","five":"5","six":"6","seven":"7",
+        "eight":"8","nine":"9","ten":"10","eleven":"11","twelve":"12","thirteen":"13",
+        "fourteen":"14","fifteen":"15","sixteen":"16","seventeen":"17","eighteen":"18","nineteen":"19","twenty":"20"
+      };
+
+      function normalize(text) {
+        if (!text && text !== 0) return "";
+        let s = String(text).toLowerCase().trim();
+        // replace number words with digits (whole words)
+        for (const [word, digit] of Object.entries(numWords)) {
+          s = s.replace(new RegExp("\\b" + word + "\\b", "g"), digit);
+        }
+        // remove punctuation/spaces, keep letters and digits only
+        s = s.replace(/[^a-z0-9]/g, "");
+        return s;
+      }
+
+      function isCorrect(userAns, correct) {
+        const u = normalize(userAns);
+        if (Array.isArray(correct)) {
+          return correct.some(c => normalize(c) === u);
+        } else {
+          return normalize(correct) === u;
+        }
+      }
+
+      // UI elements
+      const questionEl = document.getElementById('question');
+      const ansEl = document.getElementById('ans');
+      const resEl = document.getElementById('res');
+      const levelEl = document.getElementById('level');
+      const submitBtn = document.getElementById('submitBtn');
+
+      let levelIndex = 0;
+      let attempts = 0;
+
+      function loadQuestion() {
+        const item = questions[levelIndex];
+        questionEl.textContent = item.q;
+        ansEl.value = "";
+        resEl.textContent = "";
+        resEl.className = "";
+        levelEl.textContent = `Level: ${levelIndex + 1} / ${questions.length}`;
+        attempts = 0;
+        ansEl.focus();
+      }
+
+      function revealCorrectAndAdvance() {
+        levelIndex++;
+        if (levelIndex < questions.length) {
+          loadQuestion();
+        } else {
+          questionEl.textContent = "";
+          resEl.textContent = "🏆 Congratulations! You finished all the science questions!";
+          resEl.className = "correct";
+          ansEl.style.display = "none";
+          submitBtn.style.display = "none";
+          levelEl.textContent = `Level: ${questions.length} / ${questions.length}`;
+        }
+      }
+
+      function checkAnswer() {
+        const user = ansEl.value;
+        if (!user || user.trim() === "") {
+          resEl.textContent = "Please type an answer (or 'ok' for sample questions).";
+          resEl.className = "wrong";
+          return;
+        }
+
+        const correctAns = questions[levelIndex].a;
+        if (isCorrect(user, correctAns)) {
+          resEl.textContent = `🎉 Correct! Moving to next level...`;
+          resEl.className = "correct";
+          setTimeout(revealCorrectAndAdvance, 900);
+        } else {
+          attempts++;
+          if (attempts < 3) {
+            resEl.textContent = `❌ Wrong! Try again (Attempt ${attempts}/3)`;
+            resEl.className = "wrong";
+          } else {
+            // show the correct answer nicely (take first variant)
+            const firstCorrect = Array.isArray(correctAns) ? correctAns[0] : correctAns;
+            resEl.textContent = `💡 The correct answer is: ${String(firstCorrect).toUpperCase()}. Moving on...`;
+            resEl.className = "wrong";
+            setTimeout(revealCorrectAndAdvance, 1400);
+          }
+        }
+      }
+
+      // hook up events
+      submitBtn.addEventListener('click', checkAnswer);
+      ansEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkAnswer();
+      });
+
+      // init
+      loadQuestion();
+    });
+  </script>
+</body>
+</html>

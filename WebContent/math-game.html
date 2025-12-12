@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick Math Game</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      margin: 0;
+      padding: 0;
+      animation: bgMove 15s infinite alternate;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    header {
+      background: #ff7043;
+      color: white;
+      padding: 25px;
+      font-size: 30px;
+      font-weight: bold;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      text-shadow: 2px 2px 5px #000;
+    }
+    .game-box {
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      margin: 40px auto;
+      padding: 40px;
+      width: 65%;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+      border: 5px solid #ff7043;
+    }
+    .level {
+      font-size: 36px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #e65100;
+      background: linear-gradient(90deg, #ffeb3b, #ff9800);
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+      display: inline-block;
+      min-width: 250px;
+      animation: bounceLevel 1s infinite alternate;
+    }
+    @keyframes bounceLevel {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+    #question {
+      font-size: 28px;
+      margin: 20px 0;
+      color: #2e7d32;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px #000;
+    }
+    input {
+      padding: 12px;
+      font-size: 20px;
+      border-radius: 12px;
+      border: 3px solid #ff7043;
+      width: 150px;
+      text-align: center;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus {
+      border-color: #66bb6a;
+      box-shadow: 0 0 15px #66bb6a;
+    }
+    button {
+      margin-top: 15px;
+      background: linear-gradient(90deg, #ff7043, #ffab91);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 20px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    button:hover { 
+      transform: scale(1.1) rotate(-2deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    #res {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      min-height: 40px;
+      color: #d84315;
+    }
+    .progress {
+      margin-top: 25px;
+      height: 25px;
+      width: 80%;
+      background: #eee;
+      border-radius: 20px;
+      margin-left: auto;
+      margin-right: auto;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #ffd54f, #ffb300);
+      transition: width 0.5s;
+    }
+    .next-btn, .restart-btn {
+      display: none;
+      margin-top: 15px;
+      background: #66bb6a;
+    }
+    .next-btn:hover, .restart-btn:hover {
+      background: #43a047;
+    }
+    #stats {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    #stats span {
+      margin-right: 20px;
+      font-weight: bold;
+      color: #ff7043;
+      text-shadow: 1px 1px 2px #000;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #000;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>🔢 Quick Math Challenge</header>
+
+  <div class="game-box">
+    <div id="stats">
+      <span>Coins: <span id="coins">0</span> 🪙</span>
+      <span>Badges: <span id="badges">0</span> 🏅</span>
+    </div>
+    <div class="level" id="level"></div>
+    <p id="question"></p>
+    <input type="number" id="ans" placeholder="Your Answer"><br>
+    <button onclick="check()">Submit</button>
+    <p id="res"></p>
+    <button class="next-btn" id="nextBtn" onclick="nextLevel()">Next Level ➡</button>
+    <button class="restart-btn" id="restartBtn" onclick="restartGame()">🔄 Restart Game</button>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <a href="index.html">⬅ Back to Dashboard</a>
+  </div>
+
+<script>
+let level = localStorage.getItem("mathLevel") ? parseInt(localStorage.getItem("mathLevel")) : 1;
+let coins = localStorage.getItem("coins") ? parseInt(localStorage.getItem("coins")) : 0;
+let badges = localStorage.getItem("badges") ? parseInt(localStorage.getItem("badges")) : 0;
+
+let questionEl = document.getElementById("question");
+let resultEl = document.getElementById("res");
+let levelEl = document.getElementById("level");
+let progressBar = document.getElementById("progressBar");
+let nextBtn = document.getElementById("nextBtn");
+let restartBtn = document.getElementById("restartBtn");
+let coinsEl = document.getElementById("coins");
+let badgesEl = document.getElementById("badges");
+
+let correct;
+let wrongAttempts = 0;
+let totalLevels = 20;
+
+function updateStats() {
+  coinsEl.innerText = coins;
+  badgesEl.innerText = badges;
+}
+
+function newQuestion() {
+  resultEl.innerText = "";
+  nextBtn.style.display = "none";
+  restartBtn.style.display = "none";
+  document.getElementById("ans").value = "";
+  wrongAttempts = 0;
+
+  switch(level) {
+    case 1: questionEl.innerText="5 + 3 = ?"; correct=8; break;
+    case 2: questionEl.innerText="12 - 4 = ?"; correct=8; break;
+    case 3: questionEl.innerText="6 × 3 = ?"; correct=18; break;
+    case 4: questionEl.innerText="24 ÷ 6 = ?"; correct=4; break;
+    case 5: questionEl.innerText="15 + 27 = ?"; correct=42; break;
+    case 6: questionEl.innerText="50 - 19 = ?"; correct=31; break;
+    case 7: questionEl.innerText="8 × 7 = ?"; correct=56; break;
+    case 8: questionEl.innerText="81 ÷ 9 = ?"; correct=9; break;
+    case 9: questionEl.innerText="9 × 9 = ?"; correct=81; break;
+    case 10: questionEl.innerText="100 ÷ 25 = ?"; correct=4; break;
+    case 11: questionEl.innerText="17 + 29 = ?"; correct=46; break;
+    case 12: questionEl.innerText="64 ÷ 8 = ?"; correct=8; break;
+    case 13: questionEl.innerText="23 × 3 = ?"; correct=69; break;
+    case 14: questionEl.innerText="120 - 37 = ?"; correct=83; break;
+    case 15: questionEl.innerText="9 × 12 = ?"; correct=108; break;
+    case 16: questionEl.innerText="144 ÷ 12 = ?"; correct=12; break;
+    case 17: questionEl.innerText="55 + 68 = ?"; correct=123; break;
+    case 18: questionEl.innerText="72 ÷ 8 = ?"; correct=9; break;
+    case 19: questionEl.innerText="15 × 9 = ?"; correct=135; break;
+    case 20: questionEl.innerText="250 - 75 = ?"; correct=175; break;
+    default:
+      questionEl.innerText="🎉 You completed all levels! 🏆";
+      restartBtn.style.display="inline-block";
+      progressBar.style.width="100%";
+      levelEl.innerText="Game Completed!";
+      return;
+  }
+
+  levelEl.innerText = "Level "+level;
+  progressBar.style.width = ((level-1)/totalLevels)*100+"%";
+}
+
+function check(){
+  let a=document.getElementById("ans").value;
+
+  if(a==correct){
+    coins+=10; 
+    if(level%2===0) badges+=1;
+    localStorage.setItem("coins",coins);
+    localStorage.setItem("badges",badges);
+    updateStats();
+    resultEl.innerText="✅ Correct! Coins +10, Badge +1";
+    nextBtn.style.display="inline-block";
+  } else {
+    wrongAttempts++;
+    if(wrongAttempts >= 3){
+      resultEl.innerText="ℹ The correct answer is: "+correct;
+      nextBtn.style.display="inline-block";
+    } else {
+      resultEl.innerText="❌ Try again! ("+wrongAttempts+" of 3 tries)";
+    }
+  }
+}
+
+function nextLevel(){
+  level++;
+  localStorage.setItem("mathLevel",level);
+  newQuestion();
+}
+
+function restartGame(){
+  level = 1;
+  localStorage.setItem("mathLevel",level);
+  newQuestion();
+}
+
+updateStats();
+newQuestion();
+</script>
+</body>
+</html>

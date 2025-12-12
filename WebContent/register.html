@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-box {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 16px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      animation: fadeIn 1s ease;
+    }
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #333;
+    }
+    .form-box h2::before { content: "🧑‍🎓 "; }
+    .form-box input, .form-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .form-box input:focus, .form-box select:focus {
+      border-color: #66a6ff;
+      box-shadow: 0 0 6px rgba(102, 166, 255, 0.5);
+      outline: none;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: linear-gradient(135deg, #66a6ff, #89f7fe);
+      color: #fff;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 5px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(102, 166, 255, 0.4);
+    }
+    .btn::after { content: " 🚀"; }
+    .link {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+    .link a {
+      color: #66a6ff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .link a:hover { text-decoration: underline; }
+    .link::before { content: "🤝 "; }
+
+    .toggle-password {
+      position: absolute;
+      right: 15px;
+      top: 35%;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .input-group {
+      position: relative;
+    }
+    .error {
+      font-size: 12px;
+      color: red;
+      margin-top: -5px;
+      margin-bottom: 5px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Create Account</h2>
+    <form id="registerForm" action="RegisterServlet" method="post">
+      <input type="text" id="username" name="username" placeholder="💻 User Name" required>
+      <div id="usernameMsg" class="error"></div>
+
+      <input type="email" id="email" name="email" placeholder="📧 Email" required>
+      <div id="emailMsg" class="error"></div>
+      
+      <div class="input-group">
+        <input type="password" id="password" name="password" placeholder="🔒 Password" required>
+        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+      </div>
+      <div id="passMsg" class="error"></div>
+
+      <input type="text" id="childName" name="childName" placeholder="👶 Child Name" required>
+      <input type="number" id="childAge" name="childAge" placeholder="🎂 Child Age" min="3" max="18" required>
+      
+      <select id="childStd" name="childStd" required>
+        <option value="">📚 Select Child Standard</option>
+        <option value="1">1st Standard</option>
+        <option value="2">2nd Standard</option>
+        <option value="3">3rd Standard</option>
+        <option value="4">4th Standard</option>
+        <option value="5">5th Standard</option>
+        <option value="6">6th Standard</option>
+        <option value="7">7th Standard</option>
+        <option value="8">8th Standard</option>
+        <option value="9">9th Standard</option>
+        <option value="10">10th Standard</option>
+      </select>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+    <div class="link">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const emailInput = document.getElementById("email");
+    const passInput = document.getElementById("password");
+    const userInput = document.getElementById("username");
+
+    // Fake username check
+    userInput.addEventListener("blur", () => {
+      const msg = document.getElementById("usernameMsg");
+      if (userInput.value.toLowerCase() === "admin") {
+        msg.textContent = "❌ Username already taken!";
+      } else {
+        msg.textContent = "✅ Username available!";
+      }
+    });
+
+    // Email validation
+    emailInput.addEventListener("input", () => {
+      const msg = document.getElementById("emailMsg");
+      const regex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailInput.value.match(regex)) {
+        msg.textContent = "⚠️ Please enter a valid email!";
+      } else {
+        msg.textContent = "";
+      }
+    });
+
+    // Password validation
+    passInput.addEventListener("input", () => {
+      const msg = document.getElementById("passMsg");
+      if (passInput.value.length < 6) {
+        msg.textContent = "🔑 Password must be at least 6 characters";
+      } else {
+        msg.textContent = "";
+      }
+    });
+
+    // Toggle password visibility
+    function togglePassword() {
+      if (passInput.type === "password") {
+        passInput.type = "text";
+      } else {
+        passInput.type = "password";
+      }
+    }
+
+    // Loading effect on submit
+    form.addEventListener("submit", (e) => {
+      const btn = form.querySelector(".btn");
+      btn.textContent = "Registering... ⏳";
+      btn.disabled = true;
+    });
+  </script>
+</body>
+</html>

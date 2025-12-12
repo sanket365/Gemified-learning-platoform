@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    h2 { margin-bottom: 20px; font-size: 2em; }
+
+    input, button {
+      padding: 12px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+    }
+
+    button {
+      background: #66a6ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      background: #ff4d6d;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #d90429;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎮 GAME_TITLE</h2>
+    <p>QUESTION_TEXT</p>
+    <input type="text" id="answer">
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="result"></p>
+    <a class="back-btn" href="index.html">⬅ Back to Games</a>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      let ans = document.getElementById("answer").value.toLowerCase();
+      if (ans === "CORRECT_ANSWER") {
+        document.getElementById("result").textContent = "✅ Correct! +1 badge +10 coins";
+        reward();
+      } else {
+        document.getElementById("result").textContent = "❌ Try again!";
+      }
+    }
+    function reward() {
+      let coins = parseInt(localStorage.getItem("coins") || 0) + 10;
+      let badges = parseInt(localStorage.getItem("badges") || 0) + 1;
+      localStorage.setItem("coins", coins);
+      localStorage.setItem("badges", badges);
+    }
+  </script>
+</body>
+</html>

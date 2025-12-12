@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamified Learning Hub</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',Arial, sans-serif;}
+    body{
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    header{
+      background:rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      padding:1.5rem;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.5);
+    }
+    header h1{
+      font-size:2.2rem;
+      margin-bottom:0.3rem;
+      text-shadow:2px 2px 5px rgba(0,0,0,0.5);
+    }
+    header p{font-size:1.1rem;opacity:0.9;}
+
+    .container{flex:1;padding:2rem;}
+    .games-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1.5rem;
+    }
+    .game-card{
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.2);
+      padding:2rem 1rem;
+      border-radius:20px;
+      text-align:center;
+      cursor:pointer;
+      transition:all .3s ease;
+      box-shadow:0 6px 15px rgba(0,0,0,0.4);
+    }
+    .game-card:hover{
+      transform:translateY(-8px) scale(1.05);
+      background:rgba(255,255,255,0.2);
+      box-shadow:0 10px 25px rgba(0,0,0,0.6);
+    }
+    .game-title{
+      margin-top:.8rem;
+      font-size:1.3rem;
+      font-weight:600;
+    }
+    footer{
+      background:rgba(0,0,0,0.5);
+      padding:.8rem;
+      text-align:center;
+      font-size:0.9rem;
+      letter-spacing:1px;
+    }
+    a{text-decoration:none;color:white;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎮 Fun Learning Hub</h1>
+    <p>Play & Learn with Fun 🚀</p>
+  </header>
+
+  <div class="container">
+    <section class="games-grid">
+      <a href="math.html"><div class="game-card">➕<div class="game-title">Math Mania</div></div></a>
+      <a href="spelling.html"><div class="game-card">🔤<div class="game-title">Spelling Bee</div></div></a>
+      <a href="quiz.html"><div class="game-card">❓<div class="game-title">Quiz Quest</div></div></a>
+      <a href="puzzle.html"><div class="game-card">🧩<div class="game-title">Puzzle Time</div></div></a>
+      <a href="reading.html"><div class="game-card">📖<div class="game-title">Reading Race</div></div></a>
+    </section>
+  </div>
+
+  <footer>© 2025 Fun Learning Hub ✨</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(120deg, 
+#f0f8ff, 
+#ffe4e1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 3rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+        .emoji-rain {
+            position: absolute;
+            top: -50px;
+            font-size: 2rem;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+        }
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.1);
+        }
+        .login { background-color: 
+#00c853; color: white; }
+        .register { background-color: 
+#2962ff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Welcome Students! 🎉📚</h1>
+    <div class="buttons">
+        <button class="btn login" onclick="location.href='login.html'">Login 🔑</button>
+        <button class="btn register" onclick="location.href='register.html'">Register 📝</button>
+    </div>
+    <script>
+        // Emoji rain
+        const emojis = ['🎓', '📚', '😂', '🎉', '🍕', '💻', '🤓', '😎'];
+        for (let i = 0; i < 20; i++) {
+            const span = document.createElement('span');
+            span.classList.add('emoji-rain');
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.animationDuration = 3 + Math.random() * 3 + 's';
+            span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            document.body.appendChild(span);
+        }
+    </script>
+</body>
+</html>

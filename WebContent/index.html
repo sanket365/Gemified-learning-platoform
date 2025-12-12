@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fun Learning Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Floating bubbles / shapes */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: float 10s infinite;
+      background: radial-gradient(circle, rgba(255,255,255,0.9) 30%, transparent 70%);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(-100px); opacity: 1; }
+      100% { transform: translateY(0); opacity: 0.6; }
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 20px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-bottom: 5px solid #fff;
+      color: white;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+      animation: bounce 2s infinite;
+    }
+
+    header p {
+      font-size: 1.3em;
+      margin-top: 10px;
+      color: #fff;
+    }
+
+    @keyframes bounce {
+      0%, 100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    .stats {
+      margin: 25px auto;
+      font-size: 1.3em;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.8);
+      padding: 20px 35px;
+      border-radius: 20px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .stat-box:hover { transform: scale(1.1); }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+      padding: 50px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .game-card {
+      background: rgba(255,255,255,0.9);
+      padding: 40px 20px;
+      border-radius: 30px;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+      transition: transform 0.4s, box-shadow 0.4s;
+      text-align: center;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .game-card:hover {
+      transform: translateY(-12px) scale(1.05);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+      background: #fff8e7;
+    }
+
+    .game-card img {
+      width: 120px;
+      height: 120px;
+    }
+
+    .game-card h3 {
+      margin-top: 15px;
+      font-size: 1.8em;
+      color: #ff6a88;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      background: rgba(255,255,255,0.3);
+      padding: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: white;
+      margin-top: 30px;
+      box-shadow: 0 -6px 12px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating shapes for decoration -->
+  <div class="floating-shape" style="width:100px;height:100px;top:20%;left:10%;animation-delay:0s;"></div>
+  <div class="floating-shape" style="width:80px;height:80px;top:50%;left:70%;animation-delay:2s;"></div>
+  <div class="floating-shape" style="width:120px;height:120px;top:70%;left:30%;animation-delay:4s;"></div>
+
+  <header>
+    <h1>🌟 Fun Learning Hub 🌟</h1>
+    <p>Play • Learn • Collect Rewards</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat-box">💰 Coins: <span id="coins">0</span></div>
+    <div class="stat-box">🏅 Badges: <span id="badges">0</span></div>
+  </div>
+
+  <section class="games-grid">
+    <!-- <a href="word-game.html" class="game-card">
+      <img src="https://img.icons8.com/color/128/abc.png">
+      <h3>Word Builder</h3>
+    </a> -->
+
+    <a href="math-game.html" class="game-card">
+      <img src="https://img.icons8.com/color/128/calculator.png">
+      <h3>Quick Math</h3>
+    </a>
+
+    <!-- <a href="draw-game.html" class="game-card">
+      <img src="https://img.icons8.com/color/128/crayon.png">
+      <h3>Color & Draw</h3>
+    </a> -->
+
+    <a href="logic-game.html" class="game-card">
+      <img src="https://img.icons8.com/color/128/puzzle.png">
+      <h3>Logic Puzzle</h3>
+    </a>
+
+    <a href="science-game.html" class="game-card">
+      <img src="https://img.icons8.com/color/128/microscope.png">
+      <h3>Science Lab</h3>
+    </a>
+
+    <a href="world-game.html" class="game-card">
+      <img src="https://img.icons8.com/color/128/globe.png">
+      <h3>World Explorer</h3>
+    </a>
+  </section>
+
+  <footer>
+    ✨ Keep Learning • Keep Winning • Be a Champion ✨
+  </footer>
+
+  <script>
+    document.getElementById("coins").innerText = localStorage.getItem("coins") || 0;
+    document.getElementById("badges").innerText = localStorage.getItem("badges") || 0;
+  </script>
+</body>
+</html>

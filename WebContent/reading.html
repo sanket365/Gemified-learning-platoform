@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📖 Reading Race</title>
+  <style>
+    /* Background animation */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Trebuchet MS", sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      color: #fff;
+      text-align: center;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #ffeb3b;
+      text-shadow: 0 0 15px #ffeb3b, 0 0 30px #ffeb3b;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffeb3b; }
+      50% { text-shadow: 0 0 25px #fff176, 0 0 40px #fff176; }
+    }
+
+    #game-box {
+      background: rgba(0,0,0,0.6);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+      width: 80%;
+      max-width: 500px;
+    }
+
+    #reading-passage {
+      font-size: 1.3rem;
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.2);
+    }
+
+    #reading-question {
+      font-size: 1.2rem;
+      margin: 1rem 0;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 0.7rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      text-align: center;
+      width: 70%;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #03a9f4;
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      margin: 0.3rem;
+    }
+    button:hover {
+      background: #0288d1;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .feedback {
+      margin-top: 1rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      min-height: 30px;
+    }
+    .correct {
+      color: #00e676;
+      text-shadow: 0 0 10px #00e676, 0 0 20px #00e676;
+    }
+    .wrong {
+      color: #ff1744;
+      text-shadow: 0 0 10px #ff1744, 0 0 20px #ff1744;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    a {
+      margin-top: 2rem;
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #ffeb3b;
+      color: #000;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #fff176;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>📖 Reading Race</h1>
+
+  <div id="game-box">
+    <div id="reading-passage"></div>
+    <div id="reading-question"></div>
+    <input type="text" id="reading-answer" placeholder="Type your answer...">
+    <br>
+    <button onclick="checkReading()">Check</button>
+    <button onclick="nextQuestion()">Next ➡️</button>
+    <div class="feedback" id="reading-feedback"></div>
+  </div>
+
+  <a href="index.html">⬅ Back to Dashboard</a>
+
+  <script>
+    const questions = [
+      {passage:"The sky is blue.", question:"What color is the sky?", answer:"blue"},
+      {passage:"Grass grows green.", question:"What color is grass?", answer:"green"},
+      {passage:"Roses are red.", question:"What color are roses?", answer:"red"},
+      {passage:"Bananas are yellow.", question:"What color are bananas?", answer:"yellow"},
+      {passage:"Snow is white.", question:"What color is snow?", answer:"white"},
+      {passage:"Coal is black.", question:"What color is coal?", answer:"black"},
+      {passage:"Oranges are orange.", question:"What color are oranges?", answer:"orange"},
+      {passage:"Clouds are fluffy.", question:"What are clouds like?", answer:"fluffy"},
+      {passage:"Cats like milk.", question:"What do cats like?", answer:"milk"},
+      {passage:"Fish swim in water.", question:"Where do fish swim?", answer:"water"}
+    ];
+
+    let current = 0;
+
+    function loadQuestion(){
+      document.getElementById("reading-passage").textContent = questions[current].passage;
+      document.getElementById("reading-question").textContent = questions[current].question;
+      document.getElementById("reading-answer").value = "";
+      document.getElementById("reading-feedback").textContent = "";
+    }
+
+    function checkReading(){
+      let ans = document.getElementById("reading-answer").value.trim().toLowerCase();
+      let fb = document.getElementById("reading-feedback");
+      if(ans === questions[current].answer.toLowerCase()){
+        fb.textContent = "✅ Correct!";
+        fb.className = "feedback correct";
+      } else {
+        fb.textContent = "❌ Nope! Try again!";
+        fb.className = "feedback wrong";
+      }
+    }
+
+    function nextQuestion(){
+      if(current < questions.length - 1){
+        current++;
+        loadQuestion();
+      } else {
+        document.getElementById("game-box").innerHTML = "<h2>🎉 Congratulations! You finished all levels! 🎉</h2>";
+      }
+    }
+
+    // Load first question on start
+    loadQuestion();
+  </script>
+</body>
+</html>
